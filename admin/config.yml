@@ -1,7 +1,10 @@
+app_title: TDA Content Management
+
 backend:
   name: github
   repo: tdintelligence/personal-website
   branch: main
+  auth_methods: [oauth]
   commit_messages:
     create: "CMS: add post {{id}}"
     update: "CMS: update post {{id}}"
