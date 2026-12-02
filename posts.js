@@ -50,7 +50,6 @@ const POSTS = [
   <li>A framework that is not used is a framework that does not exist.</li>
 </ul>
 
-<p><strong>References</strong> — NIST AI Risk Management Framework 1.0 and Generative AI Profile [VERIFY current versions]; ISO/IEC 42001 (AI management systems); ISO/IEC 23894 (AI risk management); OECD AI Principles; Australia's AI Ethics Principles; APRA CPS 230 and CPS 234; ASIC Report 798 [VERIFY]; Three Lines model (IIA).</p>
 
 <p class="disclaimer">Views expressed are my own and do not represent those of my employer.</p>`
   },
@@ -106,7 +105,6 @@ const POSTS = [
   <li>Express risk appetite in specific statements, not abstract terms.</li>
 </ul>
 
-<p><strong>References</strong> — NIST AI Risk Management Framework 1.0 and Generative AI Profile [VERIFY current versions]; ISO/IEC 23894 (AI risk management); ISO/IEC 42001 (AI management systems); EU AI Act (risk-tiered approach); APRA CPS 230 and CPS 234; OECD AI Principles; Australia's AI Ethics Principles; ASIC Report 798 [VERIFY].</p>
 
 <p class="disclaimer">Views expressed are my own and do not represent those of my employer.</p>`
   },
@@ -174,7 +172,6 @@ const POSTS = [
   <li>Controls must keep pace with model change.</li>
 </ul>
 
-<p><strong>References</strong> — NIST AI Risk Management Framework 1.0 and Generative AI Profile [VERIFY current versions]; ISO/IEC 42001 (AI management systems); ISO/IEC 23894 (AI risk management); EU AI Act [VERIFY current versions]; APRA CPS 230 and CPS 234; ASIC Report 798 [VERIFY]; Three Lines model (IIA).</p>
 
 <p class="disclaimer">Views expressed are my own and do not represent those of my employer.</p>`
   }
