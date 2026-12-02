@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tony Dang — Data Risk & AI Governance</title>
+<meta name="description" content="Tony Dang — Head of Data Risk and AI Governance. Notes on AI governance, AI risk management and AI controls.">
+<style>
+:root {
+  --bg: #f5f5f7;
+  --surface: #ffffff;
+  --ink: #1d1d1f;
+  --muted: #6e6e73;
+  --border: #e3e3e8;
+  --accent: #0a6cff;
+  --accent-soft: rgba(10,108,255,.12);
+  --navy: #101828;
+  --radius: 18px;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font); background: var(--bg); color: var(--ink); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+
+nav { position: sticky; top: 0; z-index: 50; backdrop-filter: saturate(180%) blur(20px); background: rgba(245,245,247,.75); border-bottom: 1px solid var(--border); }
+.nav-inner { max-width: 1120px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; }
+.brand { font-weight: 600; font-size: 17px; letter-spacing: -0.01em; text-decoration: none; color: var(--ink); }
+.nav-links { display: flex; gap: 4px; align-items: center; }
+.nav-links a { text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 500; padding: 8px 14px; border-radius: 999px; transition: all .2s; }
+.nav-links a:hover { color: var(--ink); background: rgba(0,0,0,.05); }
+.nav-links a.active { color: var(--ink); background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+/* Hero */
+.hero { position: relative; padding: 90px 0 70px; text-align: center; overflow: hidden; }
+.hero-eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 18px; }
+h1 { font-size: clamp(40px, 6vw, 68px); line-height: 1.05; letter-spacing: -0.03em; font-weight: 700; }
+.hero-sub { font-size: clamp(17px, 2.2vw, 22px); color: var(--muted); max-width: 620px; margin: 22px auto 0; font-weight: 400; }
+.hero-cta { display: flex; gap: 12px; justify-content: center; margin-top: 32px; flex-wrap: wrap; }
+.btn { display: inline-block; padding: 13px 26px; border-radius: 999px; font-size: 15px; font-weight: 600; text-decoration: none; transition: transform .15s, box-shadow .2s; }
+.btn-primary { background: var(--ink); color: #fff; }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,.18); }
+.btn-secondary { background: #fff; color: var(--ink); border: 1px solid var(--border); }
+.btn-secondary:hover { background: #f0f0f3; }
+.hero-img { margin: 54px auto 0; max-width: 980px; border-radius: var(--radius); overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.18); }
+.hero-img img { display: block; width: 100%; height: auto; }
+
+/* Sections */
+section { padding: 64px 0; }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 28px; }
+h2 { font-size: clamp(26px, 3.4vw, 38px); letter-spacing: -0.02em; font-weight: 700; }
+.section-sub { color: var(--muted); font-size: 15px; max-width: 480px; }
+
+/* About / career */
+.about-grid { display: grid; grid-template-columns: 220px 1fr; gap: 40px; align-items: start; }
+.photo { width: 220px; height: 220px; border-radius: 22px; background: linear-gradient(145deg, #e9e9ee, #d4d4dc); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; flex-direction: column; color: var(--muted); font-size: 13px; text-align: center; overflow: hidden; }
+.photo .initials { font-size: 56px; font-weight: 700; color: #b8b8c2; letter-spacing: -0.02em; }
+.role { padding: 22px 0; border-bottom: 1px solid var(--border); }
+.role:last-child { border-bottom: none; }
+.role-title { font-size: 18px; font-weight: 650; letter-spacing: -0.01em; }
+.role-org { color: var(--accent); font-size: 14px; font-weight: 600; margin-top: 2px; }
+.role-meta { color: var(--muted); font-size: 13px; margin-top: 6px; }
+.role-desc { color: #3a3a3f; font-size: 15px; margin-top: 10px; max-width: 560px; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+.tag { font-size: 12.5px; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: #fff; border: 1px solid var(--border); color: #3a3a3f; }
+
+/* Blog */
+.blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.post-card { background: var(--surface); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); text-decoration: none; color: inherit; display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s; }
+.post-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,.1); }
+.post-card img { width: 100%; height: 150px; object-fit: cover; display: block; }
+.post-body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.post-cat { font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.post-title { font-size: 18px; font-weight: 650; line-height: 1.3; letter-spacing: -0.01em; }
+.post-excerpt { font-size: 14px; color: var(--muted); line-height: 1.5; }
+.post-meta { font-size: 12.5px; color: var(--muted); margin-top: auto; padding-top: 8px; }
+
+/* Post view */
+.post-view { display: none; max-width: 760px; margin: 0 auto; padding: 40px 24px 80px; }
+.post-view.active { display: block; }
+.post-view .back { display: inline-block; margin-bottom: 22px; color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; }
+.post-view .back:hover { color: var(--ink); }
+.post-view img { width: 100%; border-radius: 14px; margin-bottom: 26px; box-shadow: 0 14px 40px rgba(0,0,0,.12); }
+.post-view h1.post-h { font-size: clamp(30px, 4.6vw, 44px); letter-spacing: -0.02em; line-height: 1.12; margin-bottom: 14px; }
+.post-view .post-meta { font-size: 13.5px; color: var(--muted); margin-bottom: 28px; }
+.post-view .prose { font-size: 17px; line-height: 1.75; color: #2c2c30; }
+.post-view .prose h3 { font-size: 21px; letter-spacing: -0.01em; margin: 30px 0 12px; }
+.post-view .prose p { margin-bottom: 18px; }
+.post-view .prose ul { margin: 0 0 18px 22px; }
+.post-view .prose li { margin-bottom: 8px; }
+.post-view .prose strong { color: var(--ink); }
+.post-view .draft-badge { display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #b45309; background: #fef3e2; border: 1px solid #f5d9a8; padding: 4px 10px; border-radius: 6px; margin-bottom: 18px; }
+
+footer { background: var(--navy); color: #c9ccd6; padding: 56px 0 40px; }
+.footer-inner { max-width: 1120px; margin: 0 auto; padding: 0 24px; display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; align-items: flex-end; }
+footer h3 { color: #fff; font-size: 20px; font-weight: 650; letter-spacing: -0.01em; }
+footer p { font-size: 14px; margin-top: 8px; max-width: 420px; }
+footer .fine { font-size: 12.5px; color: #8b8f9d; margin-top: 26px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.1); }
+
+@media (max-width: 860px) {
+  .about-grid { grid-template-columns: 1fr; }
+  .photo { width: 100%; height: 180px; }
+  .blog-grid { grid-template-columns: 1fr; }
+  nav .nav-links a { padding: 8px 10px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="#home">Tony Dang</a>
+    <div class="nav-links">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#about" data-nav="about">About</a>
+      <a href="#blog" data-nav="blog">Blog</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <div id="homeView">
+    <section class="hero" id="home">
+      <div class="wrap">
+        <div class="hero-eyebrow">Data Risk &amp; AI Governance</div>
+        <h1>Tony Dang</h1>
+        <p class="hero-sub">Head of Data Risk and AI Governance. Building the frameworks, controls and operating model that let organisations adopt AI with confidence.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#about">About me</a>
+          <a class="btn btn-secondary" href="#blog">Read the blog</a>
+        </div>
+        <div class="hero-img"><img src="assets/hero.png" alt="Abstract geometric design in navy and gold"></div>
+      </div>
+    </section>
+
+    <section id="about" style="background:#fff; border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Career</h2>
+          <p class="section-sub">Roles, responsibilities and the frameworks that shaped my practice.</p>
+        </div>
+        <div class="about-grid">
+          <div class="photo"><div class="initials">TD</div><div style="margin-top:6px;">Photo coming soon</div></div>
+          <div>
+            <div class="role">
+              <div class="role-title">Head of Data Risk and AI Governance</div>
+              <div class="role-org">ANZ</div>
+              <div class="role-meta">Group Risk — 2LOD function · current</div>
+              <p class="role-desc">Leading the AI governance and data risk function across Group Risk. Responsible for the advisory framework, wearables and enterprise control plane, and the operating model design that brings 2LOD assurance across AI and data risk.</p>
+            </div>
+            <div class="role">
+              <div class="role-title">Prior roles</div>
+              <div class="role-org">Placeholder</div>
+              <div class="role-meta">Add your earlier roles here</div>
+              <p class="role-desc">Edit this section to reflect your LinkedIn history — role, company, timeline and a short description.</p>
+            </div>
+            <div class="tags">
+              <span class="tag">AI Governance</span>
+              <span class="tag">AI Risk Management</span>
+              <span class="tag">AI Controls</span>
+              <span class="tag">Data Risk</span>
+              <span class="tag">BCBS 239</span>
+              <span class="tag">CPS 234</span>
+              <span class="tag">CPS 230</span>
+              <span class="tag">Operating Model Design</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="blog">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Notes</h2>
+          <p class="section-sub">Writing on AI governance, AI risk management and AI controls.</p>
+        </div>
+        <div class="blog-grid" id="postGrid"></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="post-view" id="postView">
+    <a class="back" href="#blog">← Back to notes</a>
+    <div id="postContent"></div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <h3>Tony Dang</h3>
+      <p>Head of Data Risk and AI Governance. Based in Australia.</p>
+    </div>
+    <div>
+      <p>AI Governance · AI Risk · AI Controls</p>
+    </div>
+  </div>
+  <div class="footer-inner"><p class="fine">© 2026 Tony Dang. All rights reserved.</p></div>
+</footer>
+
+<script>
+const POSTS = [
+  {
+    id: "governance-framework",
+    title: "The AI Governance Framework: From Principles to Practice",
+    cat: "AI Governance",
+    date: "Dec 2026",
+    img: "assets/blog-governance.png",
+    excerpt: "A governance framework is only useful when it changes behaviour. Here is how to move from principles to practice.",
+    body: `<p>Governance frameworks are often written as elegant statements of principles and then left on a shelf. The test of a useful framework is whether it changes decisions, resource allocation and accountability.</p>
+    <h3>Principles that survive contact with reality</h3>
+    <p>Strong principles are few and testable: accountability, transparency, fairness, reliability and human oversight. Each one should map to an observable control, not just an aspiration.</p>
+    <h3>From principles to operating practice</h3>
+    <ul>
+      <li><strong>Assign clear ownership.</strong> Every material AI use case needs a named accountable owner and a named risk owner.</li>
+      <li><strong>Define decision rights.</strong> What can be approved by the business, what requires 2LOD review, and what needs the board?</li>
+      <li><strong>Embed in the lifecycle.</strong> Governance should touch design, build, deploy and monitor — not just sign-off.</li>
+    </ul>
+    <p>The goal is a framework that people actually use. Principles are the language; controls are the grammar.</p>`
+  },
+  {
+    id: "risk-management",
+    title: "AI Risk Management: Treating Models as Live Systems",
+    cat: "AI Risk Management",
+    date: "Nov 2026",
+    img: "assets/blog-risk.png",
+    excerpt: "AI models do not stay static. Risk management has to follow them through their lifecycle.",
+    body: `<p>Traditional risk frameworks assume stable systems. AI models drift, are retrained, and interact with data that changes daily. Risk management must treat them as live systems, not one-off artefacts.</p>
+    <h3>What changes with AI</h3>
+    <ul>
+      <li><strong>Uncertainty is structural.</strong> Models produce probabilistic outputs, so risk cannot be expressed as a single deterministic number.</li>
+      <li><strong>Risk concentrates in failure modes.</strong> Bias, hallucination, data leakage and drift all demand distinct treatment.</li>
+      <li><strong>Monitoring is continuous.</strong> A model that was acceptable at launch may not be acceptable six months later.</li>
+    </ul>
+    <h3>A pragmatic approach</h3>
+    <p>Start with a clear taxonomy of AI risks, map each to a control or a monitoring signal, and make the risk picture visible to the people who can act on it. Risk management is not a gate — it is a rhythm.</p>`
+  },
+  {
+    id: "controls",
+    title: "AI Controls: Built for Outcomes, Not Checkbox Compliance",
+    cat: "AI Controls",
+    date: "Oct 2026",
+    img: "assets/blog-controls.png",
+    excerpt: "Controls only matter when they change the behaviour of the organisation. Here is how to design them.",
+    body: `<p>Most control frameworks are designed to pass audits, not to manage risk. AI controls should be built around outcomes — what we want to be true — rather than around process checklists.</p>
+    <h3>Outcome-oriented design</h3>
+    <p>A control that says "model is tested" is weaker than a control that says "model performance is monitored and drift triggers review." Outcomes are observable; process is not.</p>
+    <h3>A useful control stack</h3>
+    <ul>
+      <li><strong>Design controls</strong> — model selection, data quality, and bias assessment at the start.</li>
+      <li><strong>Monitoring controls</strong> — performance, drift, and incident signals in production.</li>
+      <li><strong>Escalation controls</strong> — clear thresholds that trigger human review and accountability.</li>
+    </ul>
+    <p>Controls are only credible when they are tested. A control you have never failed is a control you have never used.</p>`
+  }
+];
+
+function renderPosts() {
+  const grid = document.getElementById('postGrid');
+  grid.innerHTML = POSTS.map(p => `
+    <a class="post-card" href="#post/${p.id}">
+      <img src="${p.img}" alt="${p.title}">
+      <div class="post-body">
+        <span class="post-cat">${p.cat}</span>
+        <div class="post-title">${p.title}</div>
+        <div class="post-excerpt">${p.excerpt}</div>
+        <div class="post-meta">${p.date} · ${p.cat}</div>
+      </div>
+    </a>`).join('');
+}
+
+function showPost(id) {
+  const p = POSTS.find(x => x.id === id);
+  if (!p) return false;
+  document.getElementById('homeView').style.display = 'none';
+  const pv = document.getElementById('postView');
+  pv.classList.add('active');
+  document.getElementById('postContent').innerHTML = `
+    <span class="draft-badge">Sample draft</span>
+    <img src="${p.img}" alt="${p.title}">
+    <h1 class="post-h">${p.title}</h1>
+    <div class="post-meta">${p.cat} · ${p.date}</div>
+    <div class="prose">${p.body}</div>`;
+  window.scrollTo(0, 0);
+  return true;
+}
+
+function showHome() {
+  document.getElementById('homeView').style.display = '';
+  document.getElementById('postView').classList.remove('active');
+}
+
+function route() {
+  const h = window.location.hash;
+  const m = h.match(/^#post\/(.+)$/);
+  if (m) { showPost(m[1]); }
+  else { showHome(); }
+  // nav active state
+  const nav = document.querySelectorAll('.nav-links a');
+  nav.forEach(a => a.classList.remove('active'));
+  const key = h.startsWith('#post') ? 'blog' : (h.replace('#','') || 'home');
+  const match = document.querySelector(`.nav-links a[data-nav="${key}"]`);
+  if (match) match.classList.add('active');
+}
+window.addEventListener('hashchange', route);
+renderPosts();
+route();
+</script>
+</body>
+</html>
