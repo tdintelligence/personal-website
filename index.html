@@ -136,6 +136,47 @@ footer .fine { font-size: 12.5px; color: #6e6e73; margin-top: 30px; padding-top:
 .hero-sub { animation-delay: .28s; }
 .hero-cta { animation-delay: .4s; }
 .hero-img img { animation: hero-kenburns 14s ease-in-out infinite; will-change: transform; }
+
+/* Animated backgrounds */
+@keyframes bg-drift-1 {
+  0% { transform: translate(-8%, -4%) scale(1); }
+  50% { transform: translate(6%, 8%) scale(1.15); }
+  100% { transform: translate(-8%, -4%) scale(1); }
+}
+@keyframes bg-drift-2 {
+  0% { transform: translate(6%, 6%) scale(1.1); }
+  50% { transform: translate(-8%, -6%) scale(1); }
+  100% { transform: translate(6%, 6%) scale(1.1); }
+}
+.animated-bg { position: relative; overflow: hidden; isolation: isolate; }
+.animated-bg > * { position: relative; z-index: 1; }
+.animated-bg::before,
+.animated-bg::after {
+  content: ""; position: absolute; z-index: 0; border-radius: 50%;
+  filter: blur(70px); pointer-events: none; will-change: transform;
+}
+.animated-bg::before { width: 55%; height: 120%; top: -30%; left: -12%; animation: bg-drift-1 22s ease-in-out infinite; }
+.animated-bg::after { width: 50%; height: 120%; bottom: -30%; right: -12%; animation: bg-drift-2 26s ease-in-out infinite; }
+
+/* Dark sections (hero, footer) */
+.bg-dark { background: #0a0a0c; }
+.bg-dark::before { background: radial-gradient(circle at center, rgba(10,108,255,.55), transparent 65%); }
+.bg-dark::after { background: radial-gradient(circle at center, rgba(201,162,75,.38), transparent 65%); }
+
+/* Light sections (career, blog) */
+.bg-light { background: #f5f5f7; }
+.bg-light::before { background: radial-gradient(circle at center, rgba(10,108,255,.16), transparent 65%); }
+.bg-light::after { background: radial-gradient(circle at center, rgba(201,162,75,.18), transparent 65%); }
+
+/* White sections (blog) */
+.bg-white { background: #ffffff; }
+.bg-white::before { background: radial-gradient(circle at center, rgba(10,108,255,.13), transparent 65%); }
+.bg-white::after { background: radial-gradient(circle at center, rgba(201,162,75,.15), transparent 65%); }
+
+@media (prefers-reduced-motion: reduce) {
+  .animated-bg::before, .animated-bg::after { animation: none !important; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-eyebrow, .hero h1, .hero-sub, .hero-cta, .hero-img img { animation: none !important; }
 }
@@ -157,7 +198,7 @@ footer .fine { font-size: 12.5px; color: #6e6e73; margin-top: 30px; padding-top:
 
 <main>
   <div id="homeView">
-    <section class="hero" id="home">
+    <section class="hero animated-bg bg-dark" id="home">
       <div class="hero-eyebrow">Data Risk &amp; AI Governance</div>
       <h1>Tony Dang</h1>
       <p class="hero-sub">Head of Data Risk &amp; AI Governance. Building the frameworks, controls and operating model that let organisations adopt AI with confidence.</p>
@@ -168,7 +209,7 @@ footer .fine { font-size: 12.5px; color: #6e6e73; margin-top: 30px; padding-top:
       <div class="hero-img"><img src="assets/hero.png" alt="Abstract geometric design in navy and gold"></div>
     </section>
 
-    <section id="about" style="background:#fff; border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+    <section id="about" class="animated-bg bg-white" style="border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
       <div class="wrap">
         <div class="section-head">
           <h2>Career</h2>
@@ -202,7 +243,7 @@ footer .fine { font-size: 12.5px; color: #6e6e73; margin-top: 30px; padding-top:
       </div>
     </section>
 
-    <section id="blog">
+    <section id="blog" class="animated-bg bg-light">
       <div class="wrap">
         <div class="section-head">
           <h2>Blog</h2>
@@ -219,7 +260,7 @@ footer .fine { font-size: 12.5px; color: #6e6e73; margin-top: 30px; padding-top:
   </div>
 </main>
 
-<footer>
+<footer class="animated-bg bg-dark">
   <div class="footer-inner">
     <div>
       <h3>Tony Dang</h3>
