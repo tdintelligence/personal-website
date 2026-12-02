@@ -4,7 +4,7 @@ backend:
   name: github
   repo: tdintelligence/personal-website
   branch: main
-  auth_methods: [oauth]
+  auth_methods: [token]
   commit_messages:
     create: "CMS: add post {{id}}"
     update: "CMS: update post {{id}}"
