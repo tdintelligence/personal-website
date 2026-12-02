@@ -65,6 +65,12 @@ h2 { font-size: clamp(26px, 3.4vw, 38px); letter-spacing: -0.02em; font-weight: 
 .role-org { color: var(--accent); font-size: 14px; font-weight: 600; margin-top: 2px; }
 .role-meta { color: var(--muted); font-size: 13px; margin-top: 6px; }
 .role-desc { color: #3a3a3f; font-size: 15px; margin-top: 10px; max-width: 560px; }
+.career-summary { font-size: 16px; color: #2c2c30; margin-bottom: 24px; max-width: 640px; }
+.career-list { border-top: 1px solid var(--border); }
+.career-list .role:first-child { padding-top: 18px; }
+.edu { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border); }
+.edu-title { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.edu-item { font-size: 14px; color: #3a3a3f; margin-bottom: 4px; }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
 .tag { font-size: 12.5px; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: #fff; border: 1px solid var(--border); color: #3a3a3f; }
 
@@ -130,7 +136,7 @@ footer .fine { font-size: 12.5px; color: #8b8f9d; margin-top: 26px; padding-top:
       <div class="wrap">
         <div class="hero-eyebrow">Data Risk &amp; AI Governance</div>
         <h1>Tony Dang</h1>
-        <p class="hero-sub">Head of Strategy, Portfolio and Change — Technology &amp; Data Risk. Building the frameworks, controls and operating model that let organisations adopt AI with confidence.</p>
+        <p class="hero-sub">Head of Data Risk &amp; AI Governance. Building the frameworks, controls and operating model that let organisations adopt AI with confidence.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="#about">About me</a>
           <a class="btn btn-secondary" href="#blog">Read the blog</a>
@@ -148,21 +154,64 @@ footer .fine { font-size: 12.5px; color: #8b8f9d; margin-top: 26px; padding-top:
         <div class="about-grid">
           <div class="photo photo-real"><img src="assets/photo.jpg" alt="Tony Dang"></div>
           <div>
-            <div class="role">
-              <div class="role-title">Head of Strategy, Portfolio and Change</div>
-              <div class="role-org">Technology &amp; Data Risk · ANZ</div>
-              <div class="role-meta">ANZ · Melbourne, Australia · August 2022 — present</div>
-              <p class="role-desc">Leading the AI governance and data risk function across Group Risk. Responsible for the advisory framework, wearables and enterprise control plane, and the operating model design that brings 2LOD assurance across AI and data risk.</p>
+            <p class="role-desc career-summary">Senior risk, data, and AI leader spanning enterprise data strategy, AI governance, and data risk management across both first and second lines of defence. Currently leads data risk and enterprise AI governance at ANZ as a material risk officer — designing and operationalising AI and GenAI governance frameworks and providing independent 2LOD challenge on material initiatives.</p>
+            <div class="career-list">
+              <div class="role">
+                <div class="role-title">Head of Data Risk &amp; AI Governance</div>
+                <div class="role-org">ANZ — Group Risk</div>
+                <div class="role-meta">Jul 2025 — Present</div>
+                <p class="role-desc">Material risk officer for Data Management Risk. Designing and operationalising enterprise AI and GenAI governance frameworks — risk taxonomy, approval standards, lifecycle controls — and providing independent 2LOD challenge on material AI initiatives.</p>
+              </div>
+              <div class="role">
+                <div class="role-title">Head of Data &amp; Technology Risk Strategy</div>
+                <div class="role-org">ANZ — Group Risk</div>
+                <div class="role-meta">Aug 2022 — Jul 2025</div>
+                <p class="role-desc">Set strategic direction for transformation priorities including responsible AI management, data accountability, and privacy transformation; managed the end-to-end investment lifecycle and OKR-based performance management.</p>
+              </div>
+              <div class="role">
+                <div class="role-title">Head of Data &amp; Automation Strategy</div>
+                <div class="role-org">ANZ — Group Data &amp; Automation</div>
+                <div class="role-meta">Feb 2017 — Aug 2022</div>
+                <p class="role-desc">Developed ANZ’s enterprise Data Strategy and Automation strategy — unlocking data as a core asset and new revenue streams — and managed portfolio management and benefits through a repeatable framework.</p>
+              </div>
+              <div class="role">
+                <div class="role-title">Enterprise Data Strategy Manager</div>
+                <div class="role-org">ANZ — Group Data &amp; Automation</div>
+                <div class="role-meta">Nov 2013 — Feb 2017</div>
+                <p class="role-desc">Contributed to the target data capability blueprint and roadmap; operationalised an enterprise-wide Data Quality function supporting customer, regulatory reporting, and capital management data.</p>
+              </div>
+              <div class="role">
+                <div class="role-title">Manager, Risk Systems</div>
+                <div class="role-org">ANZ — Group Risk</div>
+                <div class="role-meta">Feb 2012 — Nov 2013</div>
+                <p class="role-desc">Optimised credit capital efficiency; built and integrated the Basel II/III Credit Risk Calculation Engine for ANZ New Zealand, including integration with the Group stress testing solution.</p>
+              </div>
+              <div class="role">
+                <div class="role-title">Assistant Director — Product Consultant</div>
+                <div class="role-org">Moody’s Analytics, Australia</div>
+                <div class="role-meta">Nov 2009 — Feb 2012</div>
+                <p class="role-desc">Led design and delivery of credit risk calculation engines; advised on data mapping for accurate regulatory capital, expected loss, and economic capital calculations.</p>
+              </div>
+              <div class="role">
+                <div class="role-title">Associate — Product Engineer</div>
+                <div class="role-org">Moody’s Analytics, Singapore</div>
+                <div class="role-meta">Dec 2008 — Nov 2009</div>
+                <p class="role-desc">Developed new features for Moody’s Risk Adjusted Performance Management application and optimised its business intelligence products.</p>
+              </div>
             </div>
             <div class="tags">
               <span class="tag">AI Governance</span>
               <span class="tag">AI Risk Management</span>
               <span class="tag">AI Controls</span>
               <span class="tag">Data Risk</span>
-              <span class="tag">BCBS 239</span>
-              <span class="tag">CPS 234</span>
-              <span class="tag">CPS 230</span>
+              <span class="tag">Regulatory &amp; Capital</span>
+              <span class="tag">Strategy &amp; Transformation</span>
               <span class="tag">Operating Model Design</span>
+            </div>
+            <div class="edu">
+              <div class="edu-title">Education</div>
+              <div class="edu-item">Master of Business Administration — Duke University · 2011–2012</div>
+              <div class="edu-item">Bachelor of Computer Science (Honours) — National University of Singapore · 2004–2008</div>
             </div>
           </div>
         </div>
@@ -190,7 +239,7 @@ footer .fine { font-size: 12.5px; color: #8b8f9d; margin-top: 26px; padding-top:
   <div class="footer-inner">
     <div>
       <h3>Tony Dang</h3>
-      <p>Head of Strategy, Portfolio and Change — Technology &amp; Data Risk at ANZ. Based in Australia.</p>
+      <p>Head of Data Risk &amp; AI Governance at ANZ. Based in Australia.</p>
     </div>
     <div>
       <p>AI Governance · AI Risk · AI Controls</p>
