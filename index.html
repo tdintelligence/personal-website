@@ -231,7 +231,7 @@ footer .fine { font-size: 12.5px; color: #6e6e73; margin-top: 30px; padding-top:
 
 <script>
 // Subtle parallax on the hero image
-const heroImg = document.querySelector('.hero-img img');
+const heroImg = document.querySelector('.hero-img');
 if (heroImg && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   let ticking = false;
   window.addEventListener('scroll', () => {
