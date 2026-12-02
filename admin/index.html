@@ -4,7 +4,31 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CMS — Tony Dang</title>
-  <script src="vendor/sveltia-cms.js"></script>
+  <style>
+    body, html { background: #ffffff !important; }
+    #nc-root, [role="main"], main { background: #ffffff !important; }
+    :root, :root[data-theme=light] {
+      --sui-background-color-1-hsl: 0 0% 100% !important;
+      --sui-background-color-2-hsl: 0 0% 100% !important;
+      --sui-background-color-3-hsl: 0 0% 100% !important;
+      --sui-background-color-4-hsl: 0 0% 100% !important;
+      --sui-background-color-5-hsl: 0 0% 100% !important;
+      --sui-background-color-6-hsl: 0 0% 100% !important;
+      --sui-background-color-7-hsl: 0 0% 100% !important;
+      --sui-background-color-8-hsl: 0 0% 100% !important;
+      --sui-background-color-9-hsl: 0 0% 100% !important;
+      --sui-background-color-10-hsl: 0 0% 100% !important;
+    }
+  </style>
+  <script>
+// Force the light theme (white background) before the CMS loads
+try {
+  const prefs = JSON.parse(localStorage.getItem('sveltia-cms.prefs') || '{}');
+  prefs.theme = 'light';
+  localStorage.setItem('sveltia-cms.prefs', JSON.stringify(prefs));
+} catch (e) {}
+</script>
+<script src="vendor/sveltia-cms.js"></script>
 </head>
 <body></body>
 </html>
