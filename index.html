@@ -232,10 +232,21 @@ footer .fine { font-size: 12.5px; color: #6e6e73; margin-top: 30px; padding-top:
   <div class="footer-inner"><p class="fine">© 2026 Tony Dang. All rights reserved.</p></div>
 </footer>
 
-<script src="posts.js"></script>
 <script>
-// Posts loaded from posts.js
+// Posts loaded from content/posts.json
+let POSTS = [];
 
+async function loadPosts() {
+  try {
+    const res = await fetch('content/posts.json', { cache: 'no-cache' });
+    POSTS = await res.json();
+  } catch (e) {
+    console.error('Failed to load posts', e);
+    POSTS = [];
+  }
+  renderPosts();
+  route();
+}
 
 function renderPosts() {
   const grid = document.getElementById('postGrid');
@@ -276,7 +287,6 @@ function route() {
   const m = h.match(/^#post\/(.+)$/);
   if (m) { showPost(m[1]); }
   else { showHome(); }
-  // nav active state
   const nav = document.querySelectorAll('.nav-links a');
   nav.forEach(a => a.classList.remove('active'));
   const key = h.startsWith('#post') ? 'blog' : (h.replace('#','') || 'home');
@@ -284,8 +294,7 @@ function route() {
   if (match) match.classList.add('active');
 }
 window.addEventListener('hashchange', route);
-renderPosts();
-route();
+loadPosts();
 </script>
 </body>
 </html>

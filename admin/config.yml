@@ -1,0 +1,56 @@
+backend:
+  name: github
+  repo: tdintelligence/personal-website
+  branch: main
+  commit_messages:
+    create: "CMS: add post {{id}}"
+    update: "CMS: update post {{id}}"
+    delete: "CMS: delete post {{id}}"
+media_folder: "assets"
+public_folder: "/assets"
+
+collections:
+  - name: posts
+    label: Blog posts
+    label_singular: Post
+    file: content/posts.json
+    identifier_field: id
+    summary: "{{title}}"
+    sortable_fields: [date]
+    fields:
+      - name: id
+        label: Slug
+        widget: string
+        required: true
+        hint: "Unique slug, e.g. ai-governance-framework"
+      - name: title
+        label: Title
+        widget: string
+        required: true
+      - name: cat
+        label: Category
+        widget: string
+        required: true
+        hint: "e.g. AI Governance"
+      - name: date
+        label: Date
+        widget: string
+        required: true
+        hint: "e.g. Dec 2026"
+      - name: excerpt
+        label: Excerpt
+        widget: string
+        required: false
+      - name: img
+        label: Image path
+        widget: string
+        required: true
+        hint: "Path relative to site root, e.g. assets/blog-governance.png"
+      - name: teaser
+        label: LinkedIn teaser
+        widget: string
+        required: false
+      - name: body
+        label: Body
+        widget: richtext
+        required: true
