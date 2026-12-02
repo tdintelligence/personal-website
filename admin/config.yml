@@ -1,4 +1,5 @@
 app_title: TDA Content Management
+logo_url: /assets/tda-logo.svg
 
 backend:
   name: github
