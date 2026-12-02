@@ -65,9 +65,12 @@ h2 { font-size: clamp(26px, 3.4vw, 38px); letter-spacing: -0.02em; font-weight: 
 .role-org { color: var(--accent); font-size: 14px; font-weight: 600; margin-top: 2px; }
 .role-meta { color: var(--muted); font-size: 13px; margin-top: 6px; }
 .role-desc { color: #3a3a3f; font-size: 15px; margin-top: 10px; max-width: 560px; }
-.career-summary { font-size: 16px; color: #2c2c30; margin-bottom: 24px; max-width: 640px; }
-.career-list { border-top: 1px solid var(--border); }
-.career-list .role:first-child { padding-top: 18px; }
+.career-summary { font-size: 16px; color: #2c2c30; margin-bottom: 20px; max-width: 640px; }
+.leadership-list { border-top: 1px solid var(--border); margin-bottom: 20px; }
+.leadership-item { display: grid; grid-template-columns: 170px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+.leadership-h { font-weight: 650; font-size: 14px; letter-spacing: -0.01em; }
+.leadership-p { color: #3a3a3f; font-size: 14.5px; }
+@media (max-width: 560px) { .leadership-item { grid-template-columns: 1fr; gap: 4px; } }
 .edu { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border); }
 .edu-title { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
 .edu-item { font-size: 14px; color: #3a3a3f; margin-bottom: 4px; }
@@ -149,55 +152,16 @@ footer .fine { font-size: 12.5px; color: #8b8f9d; margin-top: 26px; padding-top:
       <div class="wrap">
         <div class="section-head">
           <h2>Career</h2>
-          <p class="section-sub">Roles, responsibilities and the frameworks that shaped my practice.</p>
+          <p class="section-sub">Executive leadership across AI governance, data risk and transformation.</p>
         </div>
         <div class="about-grid">
           <div class="photo photo-real"><img src="assets/photo.jpg" alt="Tony Dang"></div>
           <div>
-            <p class="role-desc career-summary">Senior risk, data, and AI leader spanning enterprise data strategy, AI governance, and data risk management across both first and second lines of defence. Currently leads data risk and enterprise AI governance at ANZ as a material risk officer — designing and operationalising AI and GenAI governance frameworks and providing independent 2LOD challenge on material initiatives.</p>
-            <div class="career-list">
-              <div class="role">
-                <div class="role-title">Head of Data Risk &amp; AI Governance</div>
-                <div class="role-org">ANZ — Group Risk</div>
-                <div class="role-meta">Jul 2025 — Present</div>
-                <p class="role-desc">Material risk officer for Data Management Risk. Designing and operationalising enterprise AI and GenAI governance frameworks — risk taxonomy, approval standards, lifecycle controls — and providing independent 2LOD challenge on material AI initiatives.</p>
-              </div>
-              <div class="role">
-                <div class="role-title">Head of Data &amp; Technology Risk Strategy</div>
-                <div class="role-org">ANZ — Group Risk</div>
-                <div class="role-meta">Aug 2022 — Jul 2025</div>
-                <p class="role-desc">Set strategic direction for transformation priorities including responsible AI management, data accountability, and privacy transformation; managed the end-to-end investment lifecycle and OKR-based performance management.</p>
-              </div>
-              <div class="role">
-                <div class="role-title">Head of Data &amp; Automation Strategy</div>
-                <div class="role-org">ANZ — Group Data &amp; Automation</div>
-                <div class="role-meta">Feb 2017 — Aug 2022</div>
-                <p class="role-desc">Developed ANZ’s enterprise Data Strategy and Automation strategy — unlocking data as a core asset and new revenue streams — and managed portfolio management and benefits through a repeatable framework.</p>
-              </div>
-              <div class="role">
-                <div class="role-title">Enterprise Data Strategy Manager</div>
-                <div class="role-org">ANZ — Group Data &amp; Automation</div>
-                <div class="role-meta">Nov 2013 — Feb 2017</div>
-                <p class="role-desc">Contributed to the target data capability blueprint and roadmap; operationalised an enterprise-wide Data Quality function supporting customer, regulatory reporting, and capital management data.</p>
-              </div>
-              <div class="role">
-                <div class="role-title">Manager, Risk Systems</div>
-                <div class="role-org">ANZ — Group Risk</div>
-                <div class="role-meta">Feb 2012 — Nov 2013</div>
-                <p class="role-desc">Optimised credit capital efficiency; built and integrated the Basel II/III Credit Risk Calculation Engine for ANZ New Zealand, including integration with the Group stress testing solution.</p>
-              </div>
-              <div class="role">
-                <div class="role-title">Assistant Director — Product Consultant</div>
-                <div class="role-org">Moody’s Analytics, Australia</div>
-                <div class="role-meta">Nov 2009 — Feb 2012</div>
-                <p class="role-desc">Led design and delivery of credit risk calculation engines; advised on data mapping for accurate regulatory capital, expected loss, and economic capital calculations.</p>
-              </div>
-              <div class="role">
-                <div class="role-title">Associate — Product Engineer</div>
-                <div class="role-org">Moody’s Analytics, Singapore</div>
-                <div class="role-meta">Dec 2008 — Nov 2009</div>
-                <p class="role-desc">Developed new features for Moody’s Risk Adjusted Performance Management application and optimised its business intelligence products.</p>
-              </div>
+            <p class="role-desc career-summary">Senior risk, data, and AI leader with banking heritage across strategy, transformation, regulatory delivery and large-scale investment. Currently leads data risk and enterprise AI governance at ANZ — designing governance frameworks, providing independent second-line challenge, and advising executives and the Board.</p>
+            <div class="leadership-list">
+              <div class="leadership-item"><span class="leadership-h">Executive leadership</span><span class="leadership-p">Leading the data risk and enterprise AI governance function — setting strategy, managing investment, and advising ExCo and the Board.</span></div>
+              <div class="leadership-item"><span class="leadership-h">AI &amp; data risk</span><span class="leadership-p">Designing and operationalising AI and GenAI governance frameworks, with independent 2LOD challenge on material initiatives.</span></div>
+              <div class="leadership-item"><span class="leadership-h">Transformation &amp; delivery</span><span class="leadership-p">Strategy, transformation, regulatory delivery and investment management across banking.</span></div>
             </div>
             <div class="tags">
               <span class="tag">AI Governance</span>
