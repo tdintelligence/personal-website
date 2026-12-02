@@ -118,6 +118,24 @@ footer .fine { font-size: 12.5px; color: #6e6e73; margin-top: 30px; padding-top:
   .blog-grid { grid-template-columns: 1fr; }
   .footer-inner { padding: 0 20px; }
 }
+@keyframes hero-kenburns {
+  0% { transform: scale(1.02) translateY(0); }
+  50% { transform: scale(1.12) translateY(-2%); }
+  100% { transform: scale(1.02) translateY(0); }
+}
+@keyframes hero-fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-eyebrow, .hero h1, .hero-sub, .hero-cta { animation: hero-fade-up 1s cubic-bezier(.22,1,.36,1) both; }
+.hero-eyebrow { animation-delay: .05s; }
+.hero h1 { animation-delay: .15s; }
+.hero-sub { animation-delay: .28s; }
+.hero-cta { animation-delay: .4s; }
+.hero-img img { animation: hero-kenburns 18s ease-in-out infinite alternate; will-change: transform; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-eyebrow, .hero h1, .hero-sub, .hero-cta, .hero-img img { animation: none !important; }
+}
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 </style>
 </head>
@@ -212,6 +230,21 @@ footer .fine { font-size: 12.5px; color: #6e6e73; margin-top: 30px; padding-top:
 </footer>
 
 <script>
+// Subtle parallax on the hero image
+const heroImg = document.querySelector('.hero-img img');
+if (heroImg && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(() => {
+        const y = window.scrollY;
+        if (y < window.innerHeight) heroImg.style.transform = `translateY(${y * 0.18}px)`;
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, { passive: true });
+}
 const POSTS = [
   {
     id: "governance-framework",
