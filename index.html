@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Tony Dang — Data Risk & AI Governance</title>
-<meta name="description" content="Tony Dang — Head of Data Risk and AI Governance. Notes on AI governance, AI risk management and AI controls.">
+<meta name="description" content="Tony Dang — Head of Data Risk and AI Governance. Blog on AI governance, AI risk management and AI controls.">
 <style>
 :root {
   --bg: #f5f5f7;
@@ -100,6 +100,8 @@ h2 { font-size: clamp(32px, 4.5vw, 48px); letter-spacing: -0.03em; font-weight: 
 .post-view .prose ul { margin: 0 0 18px 22px; }
 .post-view .prose li { margin-bottom: 8px; }
 .post-view .prose strong { color: var(--ink); }
+.post-view .disclaimer { font-size: 13px; color: var(--muted); font-style: italic; border-top: 1px solid var(--border); padding-top: 18px; margin-top: 30px; }
+.post-view .prose h3:last-of-type { color: var(--ink); }
 .post-view .draft-badge { display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #b45309; background: #fef3e2; border: 1px solid #f5d9a8; padding: 4px 10px; border-radius: 6px; margin-bottom: 18px; }
 
 footer { background: #0a0a0c; color: #a1a1a6; padding: 70px 0 40px; }
@@ -203,7 +205,7 @@ footer .fine { font-size: 12.5px; color: #6e6e73; margin-top: 30px; padding-top:
     <section id="blog">
       <div class="wrap">
         <div class="section-head">
-          <h2>Notes</h2>
+          <h2>Blog</h2>
           <p class="section-sub">Writing on AI governance, AI risk management and AI controls.</p>
         </div>
         <div class="blog-grid" id="postGrid"></div>
@@ -212,7 +214,7 @@ footer .fine { font-size: 12.5px; color: #6e6e73; margin-top: 30px; padding-top:
   </div>
 
   <div class="post-view" id="postView">
-    <a class="back" href="#blog">← Back to notes</a>
+    <a class="back" href="#blog">← Back to blog</a>
     <div id="postContent"></div>
   </div>
 </main>
@@ -230,62 +232,10 @@ footer .fine { font-size: 12.5px; color: #6e6e73; margin-top: 30px; padding-top:
   <div class="footer-inner"><p class="fine">© 2026 Tony Dang. All rights reserved.</p></div>
 </footer>
 
+<script src="posts.js"></script>
 <script>
-const POSTS = [
-  {
-    id: "governance-framework",
-    title: "The AI Governance Framework: From Principles to Practice",
-    cat: "AI Governance",
-    date: "Dec 2026",
-    img: "assets/blog-governance.png",
-    excerpt: "A governance framework is only useful when it changes behaviour. Here is how to move from principles to practice.",
-    body: `<p>Governance frameworks are often written as elegant statements of principles and then left on a shelf. The test of a useful framework is whether it changes decisions, resource allocation and accountability.</p>
-    <h3>Principles that survive contact with reality</h3>
-    <p>Strong principles are few and testable: accountability, transparency, fairness, reliability and human oversight. Each one should map to an observable control, not just an aspiration.</p>
-    <h3>From principles to operating practice</h3>
-    <ul>
-      <li><strong>Assign clear ownership.</strong> Every material AI use case needs a named accountable owner and a named risk owner.</li>
-      <li><strong>Define decision rights.</strong> What can be approved by the business, what requires 2LOD review, and what needs the board?</li>
-      <li><strong>Embed in the lifecycle.</strong> Governance should touch design, build, deploy and monitor — not just sign-off.</li>
-    </ul>
-    <p>The goal is a framework that people actually use. Principles are the language; controls are the grammar.</p>`
-  },
-  {
-    id: "risk-management",
-    title: "AI Risk Management: Treating Models as Live Systems",
-    cat: "AI Risk Management",
-    date: "Nov 2026",
-    img: "assets/blog-risk.png",
-    excerpt: "AI models do not stay static. Risk management has to follow them through their lifecycle.",
-    body: `<p>Traditional risk frameworks assume stable systems. AI models drift, are retrained, and interact with data that changes daily. Risk management must treat them as live systems, not one-off artefacts.</p>
-    <h3>What changes with AI</h3>
-    <ul>
-      <li><strong>Uncertainty is structural.</strong> Models produce probabilistic outputs, so risk cannot be expressed as a single deterministic number.</li>
-      <li><strong>Risk concentrates in failure modes.</strong> Bias, hallucination, data leakage and drift all demand distinct treatment.</li>
-      <li><strong>Monitoring is continuous.</strong> A model that was acceptable at launch may not be acceptable six months later.</li>
-    </ul>
-    <h3>A pragmatic approach</h3>
-    <p>Start with a clear taxonomy of AI risks, map each to a control or a monitoring signal, and make the risk picture visible to the people who can act on it. Risk management is not a gate — it is a rhythm.</p>`
-  },
-  {
-    id: "controls",
-    title: "AI Controls: Built for Outcomes, Not Checkbox Compliance",
-    cat: "AI Controls",
-    date: "Oct 2026",
-    img: "assets/blog-controls.png",
-    excerpt: "Controls only matter when they change the behaviour of the organisation. Here is how to design them.",
-    body: `<p>Most control frameworks are designed to pass audits, not to manage risk. AI controls should be built around outcomes — what we want to be true — rather than around process checklists.</p>
-    <h3>Outcome-oriented design</h3>
-    <p>A control that says "model is tested" is weaker than a control that says "model performance is monitored and drift triggers review." Outcomes are observable; process is not.</p>
-    <h3>A useful control stack</h3>
-    <ul>
-      <li><strong>Design controls</strong> — model selection, data quality, and bias assessment at the start.</li>
-      <li><strong>Monitoring controls</strong> — performance, drift, and incident signals in production.</li>
-      <li><strong>Escalation controls</strong> — clear thresholds that trigger human review and accountability.</li>
-    </ul>
-    <p>Controls are only credible when they are tested. A control you have never failed is a control you have never used.</p>`
-  }
-];
+// Posts loaded from posts.js
+
 
 function renderPosts() {
   const grid = document.getElementById('postGrid');
@@ -308,7 +258,6 @@ function showPost(id) {
   const pv = document.getElementById('postView');
   pv.classList.add('active');
   document.getElementById('postContent').innerHTML = `
-    <span class="draft-badge">Sample draft</span>
     <img src="${p.img}" alt="${p.title}">
     <h1 class="post-h">${p.title}</h1>
     <div class="post-meta">${p.cat} · ${p.date}</div>
