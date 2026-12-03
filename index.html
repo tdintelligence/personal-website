@@ -56,12 +56,6 @@ h2 { font-size: clamp(32px, 4.5vw, 48px); letter-spacing: -0.03em; font-weight: 
 
 /* About / career */
 .about-grid { display: grid; grid-template-columns: 150px 1fr; gap: 32px; align-items: start; }
-.role { padding: 22px 0; border-bottom: 1px solid var(--border); }
-.role:last-child { border-bottom: none; }
-.role-title { font-size: 18px; font-weight: 650; letter-spacing: -0.01em; }
-.role-org { color: var(--accent); font-size: 14px; font-weight: 600; margin-top: 2px; }
-.role-meta { color: var(--muted); font-size: 13px; margin-top: 6px; }
-.role-desc { color: #3a3a3f; font-size: 15px; margin-top: 10px; max-width: 560px; }
 .career-summary { font-size: 17px; color: #2c2c30; margin-bottom: 20px; max-width: 640px; line-height: 1.55; }
 .leadership-list { border-top: 1px solid var(--border); margin-bottom: 20px; }
 .leadership-item { display: grid; grid-template-columns: 170px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--border); }
@@ -75,7 +69,7 @@ h2 { font-size: clamp(32px, 4.5vw, 48px); letter-spacing: -0.03em; font-weight: 
 .tag { font-size: 12.5px; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: #fff; border: 1px solid var(--border); color: #3a3a3f; }
 
 /* Blog */
-#blog { background: #fff; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+#blog { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
 .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
 .post-card { background: var(--bg); border-radius: 18px; overflow: hidden; border: 1px solid var(--border); text-decoration: none; color: inherit; display: flex; flex-direction: column; transition: transform .25s, box-shadow .25s; }
 .post-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,.12); }
@@ -168,7 +162,7 @@ footer .fine { font-size: 12.5px; color: #6e6e73; margin-top: 30px; padding-top:
 .bg-light::before { background: radial-gradient(circle at center, rgba(10,108,255,.16), transparent 65%); }
 .bg-light::after { background: radial-gradient(circle at center, rgba(201,162,75,.18), transparent 65%); }
 
-/* White sections (blog) */
+/* White sections (career) */
 .bg-white { background: #ffffff; }
 .bg-white::before { background: radial-gradient(circle at center, rgba(10,108,255,.13), transparent 65%); }
 .bg-white::after { background: radial-gradient(circle at center, rgba(201,162,75,.15), transparent 65%); }
@@ -187,7 +181,7 @@ footer .fine { font-size: 12.5px; color: #6e6e73; margin-top: 30px; padding-top:
 
 <nav>
   <div class="nav-inner">
-    <a class="brand" href="#home">Tony Dang</a>
+    <a class="brand" id="brand" href="#home">Tony Dang</a>
     <div class="nav-links">
       <a href="#home" data-nav="home">Home</a>
       <a href="#about" data-nav="about">About</a>
@@ -199,55 +193,28 @@ footer .fine { font-size: 12.5px; color: #6e6e73; margin-top: 30px; padding-top:
 <main>
   <div id="homeView">
     <section class="hero animated-bg bg-dark" id="home">
-      <div class="hero-eyebrow">Data Risk &amp; AI Governance</div>
-      <h1>Tony Dang</h1>
-      <p class="hero-sub">Head of Data Risk &amp; AI Governance. Building the frameworks, controls and operating model that let organisations adopt AI with confidence.</p>
-      <div class="hero-cta">
-        <a class="btn btn-primary" href="#about">About me</a>
-        <a class="btn btn-secondary" href="#blog">Read the blog</a>
-      </div>
-      <div class="hero-img"><img src="assets/hero.png" alt="Abstract geometric design in navy and gold"></div>
+      <div class="hero-eyebrow" id="heroEyebrow"></div>
+      <h1 id="heroName"></h1>
+      <p class="hero-sub" id="heroSub"></p>
+      <div class="hero-cta" id="heroCta"></div>
+      <div class="hero-img" id="heroImg"></div>
     </section>
 
     <section id="about" class="animated-bg bg-white" style="border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
       <div class="wrap">
         <div class="section-head">
-          <h2>Career</h2>
-          <p class="section-sub">Executive leadership across AI governance, data risk and transformation.</p>
+          <h2 id="careerTitle"></h2>
+          <p class="section-sub" id="careerSub"></p>
         </div>
-        <div class="about-grid">
-          <div class="photo photo-real"><img src="assets/photo.jpg" alt="Tony Dang"></div>
-          <div>
-            <p class="role-desc career-summary">Senior risk, data, and AI leader with banking heritage across strategy, transformation, regulatory delivery and large-scale investment. Currently leads data risk and enterprise AI governance at ANZ — designing governance frameworks, providing independent second-line challenge, and advising executives and the Board.</p>
-            <div class="leadership-list">
-              <div class="leadership-item"><span class="leadership-h">Executive leadership</span><span class="leadership-p">Leading the data risk and enterprise AI governance function — setting strategy, managing investment, and advising ExCo and the Board.</span></div>
-              <div class="leadership-item"><span class="leadership-h">AI &amp; data risk</span><span class="leadership-p">Designing and operationalising AI and GenAI governance frameworks, with independent 2LOD challenge on material initiatives.</span></div>
-              <div class="leadership-item"><span class="leadership-h">Transformation &amp; delivery</span><span class="leadership-p">Strategy, transformation, regulatory delivery and investment management across banking.</span></div>
-            </div>
-            <div class="tags">
-              <span class="tag">AI Governance</span>
-              <span class="tag">AI Risk Management</span>
-              <span class="tag">AI Controls</span>
-              <span class="tag">Data Risk</span>
-              <span class="tag">Regulatory &amp; Capital</span>
-              <span class="tag">Strategy &amp; Transformation</span>
-              <span class="tag">Operating Model Design</span>
-            </div>
-            <div class="edu">
-              <div class="edu-title">Education</div>
-              <div class="edu-item">Master of Business Administration — Duke University · 2011–2012</div>
-              <div class="edu-item">Bachelor of Computer Science (Honours) — National University of Singapore · 2004–2008</div>
-            </div>
-          </div>
-        </div>
+        <div id="careerContent"></div>
       </div>
     </section>
 
     <section id="blog" class="animated-bg bg-light">
       <div class="wrap">
         <div class="section-head">
-          <h2>Blog</h2>
-          <p class="section-sub">Writing on AI governance, AI risk management and AI controls.</p>
+          <h2 id="blogTitle"></h2>
+          <p class="section-sub" id="blogSub"></p>
         </div>
         <div class="blog-grid" id="postGrid"></div>
       </div>
@@ -263,44 +230,107 @@ footer .fine { font-size: 12.5px; color: #6e6e73; margin-top: 30px; padding-top:
 <footer class="animated-bg bg-dark">
   <div class="footer-inner">
     <div>
-      <h3>Tony Dang</h3>
-      <p>Head of Data Risk &amp; AI Governance at ANZ. Based in Australia.</p>
+      <h3 id="footerName"></h3>
+      <p id="footerRole"></p>
     </div>
     <div>
-      <p>AI Governance · AI Risk · AI Controls</p>
+      <p id="footerTopics"></p>
     </div>
   </div>
-  <div class="footer-inner"><p class="fine">© 2026 Tony Dang. All rights reserved.</p></div>
+  <div class="footer-inner"><p class="fine" id="footerFine"></p></div>
 </footer>
 
 <script>
-// Posts loaded from content/posts.json
+let SITE = {};
+let CAREER = {};
 let POSTS = [];
 
-async function loadPosts() {
+async function loadJson(url) {
   try {
-    const res = await fetch('content/posts.json', { cache: 'no-cache' });
-    POSTS = await res.json();
+    const res = await fetch(url, { cache: 'no-cache' });
+    if (!res.ok) return null;
+    return await res.json();
   } catch (e) {
-    console.error('Failed to load posts', e);
-    POSTS = [];
+    console.error('Failed to load', url, e);
+    return null;
   }
-  renderPosts();
-  route();
+}
+
+function esc(s) {
+  return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function renderSite() {
+  document.getElementById('brand').textContent = SITE.brand;
+  document.title = SITE.title;
+  const meta = document.querySelector('meta[name="description"]');
+  if (meta) meta.setAttribute('content', SITE.metaDescription);
+
+  const h = SITE.hero;
+  document.getElementById('heroEyebrow').textContent = h.eyebrow;
+  document.getElementById('heroName').textContent = h.name;
+  document.getElementById('heroSub').textContent = h.sub;
+  document.getElementById('heroCta').innerHTML =
+    `<a class="btn btn-primary" href="${h.ctaPrimary.href}">${esc(h.ctaPrimary.label)}</a>` +
+    `<a class="btn btn-secondary" href="${h.ctaSecondary.href}">${esc(h.ctaSecondary.label)}</a>`;
+  document.getElementById('heroImg').innerHTML = `<img src="${h.img}" alt="${esc(h.imgAlt)}">`;
+
+  document.getElementById('blogTitle').textContent = SITE.blog.title;
+  document.getElementById('blogSub').textContent = SITE.blog.sub;
+
+  const f = SITE.footer;
+  document.getElementById('footerName').textContent = f.name;
+  document.getElementById('footerRole').textContent = f.role;
+  document.getElementById('footerTopics').textContent = f.topics;
+  document.getElementById('footerFine').textContent = f.finePrint;
+}
+
+function renderCareer() {
+  document.getElementById('careerTitle').textContent = CAREER.title;
+  document.getElementById('careerSub').textContent = CAREER.sub;
+  const leadership = CAREER.leadership.map(l =>
+    `<div class="leadership-item"><span class="leadership-h">${esc(l.heading)}</span><span class="leadership-p">${esc(l.body)}</span></div>`
+  ).join('');
+  const tags = CAREER.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('');
+  const edu = CAREER.education.map(e =>
+    `<div class="edu-item">${esc(e.degree)} — ${esc(e.org)} · ${esc(e.years)}</div>`
+  ).join('');
+  document.getElementById('careerContent').innerHTML =
+    `<div class="about-grid">` +
+      `<div class="photo photo-real"><img src="${CAREER.photo}" alt="${esc(CAREER.photoAlt)}"></div>` +
+      `<div>` +
+        `<p class="role-desc career-summary">${esc(CAREER.summary)}</p>` +
+        `<div class="leadership-list">${leadership}</div>` +
+        `<div class="tags">${tags}</div>` +
+        `<div class="edu"><div class="edu-title">${esc(CAREER.educationTitle)}</div>${edu}</div>` +
+      `</div>` +
+    `</div>`;
 }
 
 function renderPosts() {
   const grid = document.getElementById('postGrid');
   grid.innerHTML = POSTS.map(p => `
     <a class="post-card" href="#post/${p.id}">
-      <img src="${p.img}" alt="${p.title}">
+      <img src="${p.img}" alt="${esc(p.title)}">
       <div class="post-body">
-        <span class="post-cat">${p.cat}</span>
-        <div class="post-title">${p.title}</div>
-        <div class="post-excerpt">${p.excerpt}</div>
-        <div class="post-meta">${p.date} · ${p.cat}</div>
+        <span class="post-cat">${esc(p.cat)}</span>
+        <div class="post-title">${esc(p.title)}</div>
+        <div class="post-excerpt">${esc(p.excerpt)}</div>
+        <div class="post-meta">${esc(p.date)} · ${esc(p.cat)}</div>
       </div>
     </a>`).join('');
+}
+
+async function init() {
+  [SITE, CAREER, POSTS] = await Promise.all([
+    loadJson('content/site.json'),
+    loadJson('content/career.json'),
+    loadJson('content/posts.json') || []
+  ]);
+  if (SITE) renderSite();
+  if (CAREER) renderCareer();
+  renderPosts();
+  route();
 }
 
 function showPost(id) {
@@ -310,9 +340,9 @@ function showPost(id) {
   const pv = document.getElementById('postView');
   pv.classList.add('active');
   document.getElementById('postContent').innerHTML = `
-    <img src="${p.img}" alt="${p.title}">
-    <h1 class="post-h">${p.title}</h1>
-    <div class="post-meta">${p.cat} · ${p.date}</div>
+    <img src="${p.img}" alt="${esc(p.title)}">
+    <h1 class="post-h">${esc(p.title)}</h1>
+    <div class="post-meta">${esc(p.cat)} · ${esc(p.date)}</div>
     <div class="prose">${p.body}</div>`;
   window.scrollTo(0, 0);
   return true;
@@ -335,7 +365,7 @@ function route() {
   if (match) match.classList.add('active');
 }
 window.addEventListener('hashchange', route);
-loadPosts();
+init();
 </script>
 </body>
 </html>

@@ -58,3 +58,135 @@ collections:
         label: Body
         widget: richtext
         required: true
+
+singletons:
+  - name: site
+    label: Site settings
+    file: content/site.json
+    icon: settings
+    fields:
+      - name: brand
+        label: Nav brand
+        widget: string
+      - name: title
+        label: Page title
+        widget: string
+      - name: metaDescription
+        label: Meta description
+        widget: text
+      - name: hero
+        label: Hero
+        widget: object
+        fields:
+          - name: eyebrow
+            label: Eyebrow
+            widget: string
+          - name: name
+            label: Name (headline)
+            widget: string
+          - name: sub
+            label: Subline
+            widget: text
+          - name: ctaPrimary
+            label: Primary button
+            widget: object
+            fields:
+              - name: label
+                label: Label
+                widget: string
+              - name: href
+                label: Link
+                widget: string
+          - name: ctaSecondary
+            label: Secondary button
+            widget: object
+            fields:
+              - name: label
+                label: Label
+                widget: string
+              - name: href
+                label: Link
+                widget: string
+          - name: img
+            label: Hero image path
+            widget: string
+          - name: imgAlt
+            label: Hero image alt text
+            widget: string
+      - name: blog
+        label: Blog section
+        widget: object
+        fields:
+          - name: title
+            label: Title
+            widget: string
+          - name: sub
+            label: Subtitle
+            widget: text
+      - name: footer
+        label: Footer
+        widget: object
+        fields:
+          - name: name
+            label: Name
+            widget: string
+          - name: role
+            label: Role line
+            widget: text
+          - name: topics
+            label: Topics line
+            widget: string
+          - name: finePrint
+            label: Fine print
+            widget: string
+  - name: career
+    label: Career
+    file: content/career.json
+    icon: id-card
+    fields:
+      - name: title
+        label: Section title
+        widget: string
+      - name: sub
+        label: Subtitle
+        widget: text
+      - name: photo
+        label: Photo path
+        widget: string
+      - name: photoAlt
+        label: Photo alt text
+        widget: string
+      - name: summary
+        label: Summary
+        widget: richtext
+      - name: leadership
+        label: Leadership themes
+        label_singular: Theme
+        widget: list
+        fields:
+          - name: heading
+            label: Heading
+            widget: string
+          - name: body
+            label: Description
+            widget: text
+      - name: tags
+        label: Tags
+        widget: list
+      - name: educationTitle
+        label: Education heading
+        widget: string
+      - name: education
+        label: Education
+        label_singular: Entry
+        widget: list
+        fields:
+          - name: degree
+            label: Degree
+            widget: string
+          - name: org
+            label: Institution
+            widget: string
+          - name: years
+            label: Years
+            widget: string

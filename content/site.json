@@ -1,0 +1,24 @@
+{
+  "brand": "Tony Dang",
+  "title": "Tony Dang — Data Risk & AI Governance",
+  "metaDescription": "Tony Dang — Head of Data Risk and AI Governance. Blog on AI governance, AI risk management and AI controls.",
+  "hero": {
+    "eyebrow": "Data Risk & AI Governance",
+    "name": "Tony Dang",
+    "sub": "Head of Data Risk & AI Governance. Building the frameworks, controls and operating model that let organisations adopt AI with confidence.",
+    "ctaPrimary": { "label": "About me", "href": "#about" },
+    "ctaSecondary": { "label": "Read the blog", "href": "#blog" },
+    "img": "assets/hero.png",
+    "imgAlt": "Abstract geometric design in navy and gold"
+  },
+  "blog": {
+    "title": "Blog",
+    "sub": "Writing on AI governance, AI risk management and AI controls."
+  },
+  "footer": {
+    "name": "Tony Dang",
+    "role": "Head of Data Risk & AI Governance at ANZ. Based in Australia.",
+    "topics": "AI Governance · AI Risk · AI Controls",
+    "finePrint": "© 2026 Tony Dang. All rights reserved."
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "title": "Career",
+  "sub": "Executive leadership across AI governance, data risk and transformation.",
+  "photo": "assets/photo.jpg",
+  "photoAlt": "Tony Dang",
+  "summary": "Senior risk, data, and AI leader with banking heritage across strategy, transformation, regulatory delivery and large-scale investment. Currently leads data risk and enterprise AI governance at ANZ — designing governance frameworks, providing independent second-line challenge, and advising executives and the Board.",
+  "leadership": [
+    {
+      "heading": "Executive leadership",
+      "body": "Leading the data risk and enterprise AI governance function — setting strategy, managing investment, and advising ExCo and the Board."
+    },
+    {
+      "heading": "AI & data risk",
+      "body": "Designing and operationalising AI and GenAI governance frameworks, with independent 2LOD challenge on material initiatives."
+    },
+    {
+      "heading": "Transformation & delivery",
+      "body": "Strategy, transformation, regulatory delivery and investment management across banking."
+    }
+  ],
+  "tags": [
+    "AI Governance",
+    "AI Risk Management",
+    "AI Controls",
+    "Data Risk",
+    "Regulatory & Capital",
+    "Strategy & Transformation",
+    "Operating Model Design"
+  ],
+  "educationTitle": "Education",
+  "education": [
+    {
+      "degree": "Master of Business Administration",
+      "org": "Duke University",
+      "years": "2011–2012"
+    },
+    {
+      "degree": "Bachelor of Computer Science (Honours)",
+      "org": "National University of Singapore",
+      "years": "2004–2008"
+    }
+  ]
+}
